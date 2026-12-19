@@ -1,0 +1,91 @@
+/* ==========================================================================
+   KSD Digital Studio — Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .navbar__nav,
+  .navbar__cta {
+    display: none;
+  }
+
+  .navbar__toggle {
+    display: inline-flex;
+  }
+
+  .hero__layout,
+  .about-grid,
+  .featured-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 7rem;
+  }
+
+  .hero-canvas {
+    min-height: 380px;
+  }
+
+  .services-grid,
+  .portfolio-grid,
+  .reasons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .services-grid,
+  .portfolio-grid,
+  .process-grid,
+  .reasons-grid,
+  .form-row,
+  .featured-highlights,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-canvas__floating--top {
+    right: 6px;
+    top: -10px;
+  }
+
+  .hero-canvas__floating--bottom {
+    left: 6px;
+    bottom: -10px;
+  }
+
+  .process-detail {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .scroll-top {
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__cta-group .btn {
+    width: 100%;
+  }
+
+  .hero-canvas__floating {
+    display: none;
+  }
+}

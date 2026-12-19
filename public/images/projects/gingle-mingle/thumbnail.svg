@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="bgFestive" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1320" />
+      <stop offset="55%" stop-color="#14192E" />
+      <stop offset="100%" stop-color="#1C1426" />
+    </linearGradient>
+    <radialGradient id="glowWarm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(860 210) rotate(90) scale(340)">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(270 540) rotate(90) scale(320)">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldAccent" x1="360" y1="190" x2="840" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDBA74" />
+      <stop offset="50%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#A78BFA" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bgFestive)" />
+  <rect width="1200" height="750" fill="url(#glowWarm)" />
+  <rect width="1200" height="750" fill="url(#glowPurple)" />
+
+  <!-- Subtle decorative grid -->
+  <g stroke="#F7F6F2" stroke-opacity="0.045" stroke-width="1">
+    <line x1="0" y1="150" x2="1200" y2="150" />
+    <line x1="0" y1="375" x2="1200" y2="375" />
+    <line x1="0" y1="600" x2="1200" y2="600" />
+    <line x1="240" y1="0" x2="240" y2="750" />
+    <line x1="600" y1="0" x2="600" y2="750" />
+    <line x1="960" y1="0" x2="960" y2="750" />
+  </g>
+
+  <!-- Festive geometric sparkles / snowflakes -->
+  <g fill="#FDBA74" fill-opacity="0.65">
+    <circle cx="205" cy="175" r="4" />
+    <circle cx="995" cy="160" r="5" />
+    <circle cx="910" cy="570" r="3.5" />
+    <circle cx="290" cy="585" r="4.5" />
+    <circle cx="1040" cy="390" r="3" />
+    <circle cx="150" cy="370" r="3" />
+  </g>
+  <path d="M980 245L984 257L996 261L984 265L980 277L976 265L964 261L976 257Z" fill="#FDBA74" fill-opacity="0.85" />
+  <path d="M225 465L228 474L237 477L228 480L225 489L222 480L213 477L222 474Z" fill="#C4B5FD" fill-opacity="0.8" />
+
+  <!-- Central invitation card frame -->
+  <rect x="250" y="135" width="700" height="480" rx="28" fill="#111728" fill-opacity="0.88" stroke="url(#goldAccent)" stroke-opacity="0.45" stroke-width="2" />
+  <rect x="274" y="159" width="652" height="432" rx="18" stroke="#F7F6F2" stroke-opacity="0.08" stroke-width="1" />
+
+  <!-- Festive ornament emblem -->
+  <line x1="600" y1="159" x2="600" y2="210" stroke="#FDBA74" stroke-opacity="0.55" stroke-width="2" />
+  <circle cx="600" cy="242" r="32" fill="#1D243C" stroke="url(#goldAccent)" stroke-width="2.5" />
+  <path d="M600 224L604.5 236.5L617 241L604.5 245.5L600 258L595.5 245.5L583 241L595.5 236.5Z" fill="#FDBA74" />
+
+  <!-- Typography inside placeholder -->
+  <text x="600" y="318" text-anchor="middle" fill="#FDBA74" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="5">
+    CHRISTMAS CELEBRATION INVITATION
+  </text>
+  <text x="600" y="388" text-anchor="middle" fill="#F7F6F2" font-family="system-ui, -apple-system, sans-serif" font-size="62" font-weight="700" letter-spacing="-1">
+    Gingle Mingle
+  </text>
+  <text x="600" y="438" text-anchor="middle" fill="#B4BAC9" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="400">
+    Festive Experience &amp; Digital Event Hub
+  </text>
+
+  <!-- CTA pill -->
+  <rect x="490" y="485" width="220" height="46" rx="23" fill="url(#goldAccent)" fill-opacity="0.18" stroke="url(#goldAccent)" stroke-width="1.5" />
+  <text x="600" y="514" text-anchor="middle" fill="#F7F6F2" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" letter-spacing="1.2">
+    KSD DIGITAL STUDIO
+  </text>
+</svg>

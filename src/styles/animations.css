@@ -1,0 +1,65 @@
+/* ==========================================================================
+   KSD Digital Studio — Motion & Reduced-Motion Rules
+   ========================================================================== */
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes floatReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.anim-float {
+  animation: floatGentle 6.5s ease-in-out infinite;
+}
+
+.anim-float-reverse {
+  animation: floatReverse 7.5s ease-in-out infinite;
+}
+
+.anim-pulse-glow {
+  animation: pulseGlow 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .anim-float,
+  .anim-float-reverse,
+  .anim-pulse-glow {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

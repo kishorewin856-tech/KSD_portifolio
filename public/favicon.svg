@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ksdGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#F97316" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0B0E17" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#ksdGrad)" stroke-opacity="0.45" stroke-width="2" />
+  <path
+    d="M17 18V46M17 32L29 18M22 27L31 46"
+    stroke="#F7F6F2"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="44" cy="24" r="6" fill="url(#ksdGrad)" />
+  <path
+    d="M36 45C38.5 40.5 43.5 39 48.5 41.5"
+    stroke="url(#ksdGrad)"
+    stroke-width="3.4"
+    stroke-linecap="round"
+  />
+</svg>
