@@ -15,8 +15,28 @@
 export const contactConfig = {
   brandName: 'KSD Digital Studio',
   email: 'ksd.digistudio@gmail.com',
-  whatsappNumber: '910000000000', // Replace with country code + number (digits only, e.g. 919876543210)
-  whatsappDisplay: '+91 00000 00000 (Placeholder)',
+  whatsappNumber: '919514435340',
+  whatsappDisplay: '+91 95144 35340',
+  phoneNumbers: [
+    {
+      id: 'phone-1',
+      digits: '919514435340',
+      display: '+91 95144 35340',
+      tel: '+919514435340',
+    },
+    {
+      id: 'phone-2',
+      digits: '917812838719',
+      display: '+91 78128 38719',
+      tel: '+917812838719',
+    },
+    {
+      id: 'phone-3',
+      digits: '918072597503',
+      display: '+91 80725 97503',
+      tel: '+918072597503',
+    },
+  ],
   instagramHandle: '@ksddigitalstudio',
   instagramUrl: 'https://instagram.com/ksddigitalstudio', // Replace with your official Instagram URL
   locationNote: 'Remote-first Creative Digital Studio',
@@ -33,11 +53,14 @@ export const websiteTypeOptions = [
   'Custom Interactive Website',
 ];
 
-export function buildWhatsAppUrl(customMessage) {
+export function buildWhatsAppUrl(
+  customMessage,
+  phoneDigits = contactConfig.whatsappNumber
+) {
   const defaultMsg =
     'Hello KSD Digital Studio, I would like to discuss creating a website.';
   const text = encodeURIComponent(customMessage || defaultMsg);
-  return `https://wa.me/${contactConfig.whatsappNumber}?text=${text}`;
+  return `https://wa.me/${phoneDigits}?text=${text}`;
 }
 
 export function buildMailtoUrl(subject, body) {

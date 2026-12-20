@@ -1390,6 +1390,76 @@ h4 {
   margin-top: 2px;
 }
 
+.contact-phones-card {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.contact-phones-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.contact-phones-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.contact-phone-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(9, 12, 20, 0.55);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.contact-phone-row__number {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  transition: color var(--transition-fast);
+}
+
+.contact-phone-row__number:hover {
+  color: var(--color-orange-warm);
+}
+
+.contact-phone-row__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.contact-phone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(247, 246, 242, 0.05);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.contact-phone-chip:hover {
+  border-color: var(--color-border-accent);
+  color: var(--color-text-primary);
+  background: rgba(139, 92, 246, 0.14);
+}
+
 .contact-form-card {
   padding: clamp(1.5rem, 3.5vw, 2.5rem);
   border-radius: var(--radius-xl);

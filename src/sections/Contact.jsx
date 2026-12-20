@@ -5,6 +5,7 @@ import {
   Instagram,
   Mail,
   MessageCircle,
+  Phone,
   Send,
 } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
@@ -238,6 +239,55 @@ export default function Contact({ preselectedType }) {
                 </div>
                 <ArrowUpRight size={18} color="#94A3B8" aria-hidden="true" />
               </a>
+
+              <div className="contact-phones-card">
+                <div className="contact-phones-card__header">
+                  <span className="contact-channel__icon" aria-hidden="true">
+                    <Phone size={18} color="#38BDF8" />
+                  </span>
+                  <div>
+                    <p className="contact-channel__label">
+                      Phone &amp; WhatsApp Lines
+                    </p>
+                    <p className="contact-channel__value">
+                      Call or message our team directly
+                    </p>
+                  </div>
+                </div>
+
+                <div className="contact-phones-list">
+                  {contactConfig.phoneNumbers.map((phone) => (
+                    <div key={phone.id} className="contact-phone-row">
+                      <a
+                        href={`tel:${phone.tel}`}
+                        className="contact-phone-row__number"
+                      >
+                        {phone.display}
+                      </a>
+                      <div className="contact-phone-row__actions">
+                        <a
+                          href={`tel:${phone.tel}`}
+                          className="contact-phone-chip"
+                          aria-label={`Call ${phone.display}`}
+                        >
+                          <Phone size={12} aria-hidden="true" />
+                          <span>Call</span>
+                        </a>
+                        <a
+                          href={buildWhatsAppUrl(undefined, phone.digits)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="contact-phone-chip"
+                          aria-label={`WhatsApp ${phone.display}`}
+                        >
+                          <MessageCircle size={12} aria-hidden="true" />
+                          <span>WhatsApp</span>
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </motion.div>
 

@@ -60,9 +60,16 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="footer__link"
                 >
-                  WhatsApp
+                  WhatsApp ({contactConfig.whatsappDisplay})
                 </a>
               </li>
+              {contactConfig.phoneNumbers.map((phone) => (
+                <li key={phone.id}>
+                  <a href={`tel:${phone.tel}`} className="footer__link">
+                    {phone.display}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
                   href={buildMailtoUrl('Website Enquiry — KSD Digital Studio')}
