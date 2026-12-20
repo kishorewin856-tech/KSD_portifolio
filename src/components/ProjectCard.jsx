@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Layers, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Layers } from 'lucide-react';
 import Button from './Button';
 
-export default function ProjectCard({ project, index, onPreviewConcept }) {
+export default function ProjectCard({ project, index }) {
   const [imgSrc, setImgSrc] = useState(project.thumbnail || '');
   const [imgFailed, setImgFailed] = useState(!project.thumbnail);
 
@@ -14,8 +14,6 @@ export default function ProjectCard({ project, index, onPreviewConcept }) {
     }
     setImgFailed(true);
   };
-
-  const isConcept = Boolean(project.isConcept);
 
   return (
     <motion.article
@@ -74,14 +72,8 @@ export default function ProjectCard({ project, index, onPreviewConcept }) {
           </div>
         )}
 
-        <span
-          className={`project-card__status-badge ${
-            isConcept
-              ? 'project-card__status-badge--concept'
-              : 'project-card__status-badge--live'
-          }`}
-        >
-          {isConcept ? 'Studio Concept' : 'Live Project'}
+        <span className="project-card__status-badge project-card__status-badge--live">
+          Live Project
         </span>
       </div>
 
@@ -91,32 +83,21 @@ export default function ProjectCard({ project, index, onPreviewConcept }) {
         <p className="project-card__desc">{project.description}</p>
 
         <div className="project-card__actions">
-          {isConcept ? (
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => onPreviewConcept?.(project)}
-            >
-              <Sparkles size={14} aria-hidden="true" />
-              <span>Preview Concept</span>
-            </Button>
-          ) : (
-            <Button
-              variant="primary"
-              size="sm"
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View ${project.title} project in a new tab`}
-            >
-              <span>View Project</span>
-              <ArrowUpRight
-                size={15}
-                className="btn__icon-external"
-                aria-hidden="true"
-              />
-            </Button>
-          )}
+          <Button
+            variant="primary"
+            size="sm"
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title} project in a new tab`}
+          >
+            <span>View Project</span>
+            <ArrowUpRight
+              size={15}
+              className="btn__icon-external"
+              aria-hidden="true"
+            />
+          </Button>
         </div>
       </div>
     </motion.article>

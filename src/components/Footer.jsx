@@ -4,10 +4,9 @@ import { buildMailtoUrl, buildWhatsAppUrl, contactConfig } from '../data/contact
 
 const QUICK_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'About KSD', href: '#about' },
   { label: 'Services', href: '#services' },
   { label: 'Our Work', href: '#portfolio' },
-  { label: 'Our Process', href: '#process' },
+  { label: 'Why Create With Us', href: '#why-us' },
   { label: 'Contact', href: '#contact' },
 ];
 

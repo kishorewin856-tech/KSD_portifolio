@@ -4,11 +4,8 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import Hero from './sections/Hero';
-import About from './sections/About';
 import Services from './sections/Services';
 import Portfolio from './sections/Portfolio';
-import FeaturedProject from './sections/FeaturedProject';
-import Process from './sections/Process';
 import WhyChooseUs from './sections/WhyChooseUs';
 import Contact from './sections/Contact';
 import { useLenisScroll } from './hooks/useLenisScroll';
@@ -27,11 +24,8 @@ export default function App() {
 
       <main id="main-content">
         <Hero />
-        <About />
         <Services onSelectService={setSelectedWebsiteType} />
-        <Portfolio onRequestSimilar={setSelectedWebsiteType} />
-        <FeaturedProject />
-        <Process />
+        <Portfolio />
         <WhyChooseUs />
         <Contact preselectedType={selectedWebsiteType} />
       </main>

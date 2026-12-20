@@ -8,10 +8,9 @@ import { useActiveSection } from '../hooks/useActiveSection';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
   { id: 'portfolio', label: 'Our Work' },
-  { id: 'process', label: 'Our Process' },
+  { id: 'why-us', label: 'Why Us' },
   { id: 'contact', label: 'Contact' },
 ];
 

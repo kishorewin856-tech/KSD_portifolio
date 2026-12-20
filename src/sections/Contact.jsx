@@ -170,7 +170,7 @@ export default function Contact({ preselectedType }) {
   };
 
   return (
-    <section id="contact" className="section section--alt">
+    <section id="contact" className="section">
       <div className="container">
         <SectionHeading
           eyebrow="Contact"

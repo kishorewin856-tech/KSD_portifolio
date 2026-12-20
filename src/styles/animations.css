@@ -92,6 +92,10 @@
     will-change: auto !important;
   }
 
+  .services-carousel__track--animated {
+    transition: none !important;
+  }
+
   *,
   *::before,
   *::after {
