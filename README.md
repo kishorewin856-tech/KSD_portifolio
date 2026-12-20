@@ -58,10 +58,12 @@ Then place the thumbnail image at:
 
 ---
 
-## Updating Contact Details & Connecting a Form Backend
+## Updating Contact Details & Web3Forms Setup
 
 Edit `src/data/contact.js`:
 
-- Update `email`, `whatsappNumber`, `whatsappDisplay`, `instagramHandle`, and `instagramUrl`.
-- To connect the contact form to a backend service (such as Formspree, Web3Forms, Basin, or a custom API), set `formEndpoint` in `src/data/contact.js`.
-- While `formEndpoint` is empty (`''`), the form validates all fields on the frontend and provides one-click pre-filled Email and WhatsApp actions instead of faking a submission.
+- Update `email`, `phoneNumbers`, `whatsappNumber`, `whatsappDisplay`, `instagramHandle`, and `instagramUrl`.
+- The enquiry form is pre-configured for **Web3Forms** (`https://api.web3forms.com/submit`):
+  1. Visit [web3forms.com](https://web3forms.com/) and generate a free Access Key using `ksd.digistudio@gmail.com`.
+  2. Copy `.env.example` to `.env` in the project root and set `VITE_WEB3FORMS_ACCESS_KEY=your_access_key_here` (for hosting on Vercel/Netlify, add `VITE_WEB3FORMS_ACCESS_KEY` in your project Environment Variables).
+  3. While `VITE_WEB3FORMS_ACCESS_KEY` is unset, the form validates all fields on the frontend and provides one-click pre-filled Email (`ksd.digistudio@gmail.com`) and WhatsApp actions instead of faking a submission.

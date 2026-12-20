@@ -58,6 +58,7 @@ function validateForm(values) {
 
 export default function Contact({ preselectedType }) {
   const [formData, setFormData] = useState(INITIAL_FORM);
+  const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitState, setSubmitState] = useState(null);
@@ -107,29 +108,43 @@ export default function Contact({ preselectedType }) {
 
     setErrors({});
 
-    // Honest handling when no backend form endpoint is connected yet
-    if (!contactConfig.formEndpoint) {
+    // Honest handling if the Web3Forms access key has not been configured yet
+    if (!contactConfig.formEndpoint || !contactConfig.web3formsAccessKey) {
       setSubmitState({
         type: 'info',
-        message:
-          'Your details are validated! A backend form service is not connected yet, so this form has not been sent automatically. Please send your validated brief directly via Email or WhatsApp below.',
+        message: `Your details are validated! To enable automatic Web3Forms delivery to ${contactConfig.email}, add your VITE_WEB3FORMS_ACCESS_KEY in .env (or send directly below via Email or WhatsApp).`,
       });
       return;
     }
 
     try {
       setIsSubmitting(true);
+      const payload = {
+        access_key: contactConfig.web3formsAccessKey,
+        subject: `New Enquiry (${formData.websiteType}) — ${formData.name.trim()}`,
+        from_name: `${contactConfig.brandName} Website`,
+        replyto: formData.email.trim(),
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim() || 'Not provided',
+        website_type: formData.websiteType,
+        message: formData.description.trim(),
+        botcheck,
+      };
+
       const response = await fetch(contactConfig.formEndpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
-      if (!response.ok) {
-        throw new Error('Form submission failed');
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Form submission failed');
       }
 
       setSubmitState({
@@ -138,10 +153,12 @@ export default function Contact({ preselectedType }) {
           'Thank you! Your project enquiry has been sent to KSD Digital Studio.',
       });
       setFormData(INITIAL_FORM);
-    } catch {
+      setBotcheck(false);
+    } catch (error) {
       setSubmitState({
         type: 'error',
         message:
+          error?.message ||
           'Unable to submit right now. Please reach us directly via WhatsApp or Email.',
       });
     } finally {
@@ -299,6 +316,17 @@ export default function Contact({ preselectedType }) {
             transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
+              {/* Web3Forms honeypot spam protection */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={botcheck}
+                onChange={(e) => setBotcheck(e.target.checked)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ display: 'none' }}
+              />
               <div className="form-row">
                 <div className="form-field">
                   <label htmlFor="contact-name" className="form-label">
@@ -473,7 +501,7 @@ export default function Contact({ preselectedType }) {
                 >
                   <Send size={16} aria-hidden="true" />
                   <span>
-                    {isSubmitting ? 'Sending...' : 'Validate & Send Enquiry'}
+                    {isSubmitting ? 'Sending...' : 'Send Enquiry'}
                   </span>
                 </Button>
               </div>

@@ -2,14 +2,15 @@
  * Contact & Studio Configuration
  *
  * HOW TO UPDATE CONTACT DETAILS:
- * Replace the placeholder values below with your official KSD Digital Studio
- * WhatsApp number, email address, and Instagram profile link.
+ * Update the email, phoneNumbers, WhatsApp, and Instagram values below.
  *
- * HOW TO CONNECT THE CONTACT FORM TO A BACKEND:
- * Set `formEndpoint` to your Formspree, Web3Forms, Basin, or custom API URL
- * (for example: 'https://formspree.io/f/your-form-id').
- * When `formEndpoint` is empty, the website validates inputs and transparently
- * notifies visitors to use WhatsApp or Email until a backend is connected.
+ * HOW WEB3FORMS IS CONFIGURED:
+ * Submissions are sent via Web3Forms (`https://api.web3forms.com/submit`)
+ * to `ksd.digistudio@gmail.com`.
+ * 1. Create a free Access Key for `ksd.digistudio@gmail.com` at https://web3forms.com
+ * 2. Create a `.env` file in the project root with:
+ *    VITE_WEB3FORMS_ACCESS_KEY=your_access_key_here
+ *    (Or set `VITE_WEB3FORMS_ACCESS_KEY` in Vercel/Netlify environment variables.)
  */
 
 export const contactConfig = {
@@ -40,7 +41,8 @@ export const contactConfig = {
   instagramHandle: '@ksddigitalstudio',
   instagramUrl: 'https://instagram.com/ksddigitalstudio', // Replace with your official Instagram URL
   locationNote: 'Remote-first Creative Digital Studio',
-  formEndpoint: '', // Add your backend / form service URL here when ready
+  formEndpoint: 'https://api.web3forms.com/submit',
+  web3formsAccessKey: (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim(),
 };
 
 export const websiteTypeOptions = [
