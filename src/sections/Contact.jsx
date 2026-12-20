@@ -108,6 +108,10 @@ export default function Contact({ preselectedType }) {
 
     setErrors({});
 
+    if (botcheck) {
+      return;
+    }
+
     // Honest handling if the Web3Forms access key has not been configured yet
     if (!contactConfig.formEndpoint || !contactConfig.web3formsAccessKey) {
       setSubmitState({
@@ -129,7 +133,6 @@ export default function Contact({ preselectedType }) {
         phone: formData.phone.trim() || 'Not provided',
         website_type: formData.websiteType,
         message: formData.description.trim(),
-        botcheck,
       };
 
       const response = await fetch(contactConfig.formEndpoint, {
