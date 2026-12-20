@@ -34,16 +34,48 @@
   }
 }
 
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ambientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.03);
+  }
+}
+
 .anim-float {
   animation: floatGentle 6.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 .anim-float-reverse {
   animation: floatReverse 7.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 .anim-pulse-glow {
   animation: pulseGlow 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-orbit {
+  animation: slowOrbit 42s linear infinite;
+  will-change: transform;
+}
+
+.anim-ambient-drift {
+  animation: ambientDrift 14s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -53,8 +85,11 @@
 
   .anim-float,
   .anim-float-reverse,
-  .anim-pulse-glow {
+  .anim-pulse-glow,
+  .anim-orbit,
+  .anim-ambient-drift {
     animation: none !important;
+    will-change: auto !important;
   }
 
   *,

@@ -174,7 +174,14 @@ export default function Contact({ preselectedType }) {
       <div className="container">
         <SectionHeading
           eyebrow="Contact"
-          title="Have an Idea? Let's Create Something Amazing."
+          title={
+            <>
+              Have an Idea? Let&apos;s Create Something{' '}
+              <span className="highlight section-heading__accent">
+                Amazing.
+              </span>
+            </>
+          }
           subtitle="Whether it's a celebration, an event or a business idea, let's bring your vision to life."
         />
 

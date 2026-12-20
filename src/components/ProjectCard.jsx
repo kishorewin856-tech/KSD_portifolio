@@ -32,12 +32,16 @@ export default function ProjectCard({ project, index, onPreviewConcept }) {
     >
       <div className="project-card__media">
         {!imgFailed && imgSrc ? (
-          <img
+          <motion.img
             src={imgSrc}
             alt={`${project.title} — ${project.category}`}
             className="project-card__img"
             loading="lazy"
             onError={handleImageError}
+            initial={{ opacity: 0, scale: 1.05 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           />
         ) : (
           <div className="project-card__visual-placeholder" aria-hidden="true">
@@ -106,7 +110,11 @@ export default function ProjectCard({ project, index, onPreviewConcept }) {
               aria-label={`View ${project.title} project in a new tab`}
             >
               <span>View Project</span>
-              <ArrowUpRight size={15} aria-hidden="true" />
+              <ArrowUpRight
+                size={15}
+                className="btn__icon-external"
+                aria-hidden="true"
+              />
             </Button>
           )}
         </div>

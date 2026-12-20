@@ -18,9 +18,11 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <BrandLogo />
+            <span className="decorative footer__signature">
+              Turning Moments Into Digital Experiences.
+            </span>
             <p className="footer__tagline">
-              Turning Moments Into Digital Experiences. Custom-crafted websites
-              for celebrations, events, and businesses.
+              Custom-crafted websites for celebrations, events, and businesses.
             </p>
           </div>
 

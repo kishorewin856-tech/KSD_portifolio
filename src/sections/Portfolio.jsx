@@ -41,7 +41,14 @@ export default function Portfolio({ onRequestSimilar }) {
       <div className="container">
         <SectionHeading
           eyebrow="Our Work"
-          title="Some Things We've Created."
+          title={
+            <>
+              Some Things We&apos;ve{' '}
+              <span className="highlight section-heading__accent">
+                Created.
+              </span>
+            </>
+          }
           subtitle="Explore our published studio work alongside clearly labelled concept demonstrations across celebrations, events, and business web design."
         />
 

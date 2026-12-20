@@ -47,9 +47,11 @@
   );
 
   /* Typography */
-  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-highlight: 'Caveat', cursive;
+  --font-decorative: 'Pacifico', cursive;
+  --font-mono: 'DM Sans', sans-serif;
 
   /* Fluid Type Scale */
   --text-xs: 0.75rem;

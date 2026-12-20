@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import Button from '../components/Button';
 
+const EASE_OUT = [0.22, 1, 0.36, 1];
+
 const SHOWCASE_ITEMS = [
   {
     icon: PartyPopper,
@@ -34,44 +36,69 @@ export default function Hero() {
   return (
     <section id="home" className="hero">
       <div className="hero__ambient" aria-hidden="true">
-        <div className="hero__orb hero__orb--purple anim-pulse-glow" />
+        <div className="hero__orb hero__orb--purple anim-ambient-drift" />
         <div className="hero__orb hero__orb--orange anim-pulse-glow" />
         <div className="hero__grid-bg" />
       </div>
 
       <div className="container hero__layout">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="eyebrow">
+        <div>
+          <motion.span
+            className="eyebrow"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_OUT }}
+          >
             <span className="eyebrow__dot" aria-hidden="true" />
             KSD Digital Studio
-          </span>
+          </motion.span>
 
-          <h1 className="hero__title">
-            Turning Moments Into{' '}
-            <span className="gradient-text">Digital Experiences.</span>
-          </h1>
+          <motion.h1
+            className="hero__title"
+            initial={{ opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: EASE_OUT }}
+          >
+            Turning <span className="highlight hero__highlight">Moments</span>{' '}
+            Into <span className="gradient-text">Digital Experiences.</span>
+          </motion.h1>
 
-          <p className="hero__description">
+          <motion.p
+            className="hero__description"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.2, ease: EASE_OUT }}
+          >
             We design and develop creative websites that bring celebrations,
             events and business ideas to life.
-          </p>
+          </motion.p>
 
-          <div className="hero__cta-group">
+          <motion.div
+            className="hero__cta-group"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3, ease: EASE_OUT }}
+          >
             <Button href="#contact" variant="primary" size="lg">
               <span>Get Started</span>
-              <ArrowRight size={18} aria-hidden="true" />
+              <ArrowRight
+                size={18}
+                className="btn__icon-arrow"
+                aria-hidden="true"
+              />
             </Button>
 
             <Button href="#portfolio" variant="secondary" size="lg">
               <span>Explore Our Work</span>
             </Button>
-          </div>
+          </motion.div>
 
-          <div className="hero__pillars">
+          <motion.div
+            className="hero__pillars"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.38, ease: EASE_OUT }}
+          >
             <div className="hero__pillar">
               <span className="hero__pillar-icon" aria-hidden="true">
                 <Sparkles size={16} />
@@ -90,16 +117,16 @@ export default function Hero() {
               </span>
               <span>Custom Web Craft</span>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         <motion.div
           className="hero-canvas"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, scale: 0.96, y: 16 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.68, delay: 0.16, ease: EASE_OUT }}
         >
-          <div className="hero-canvas__ring" aria-hidden="true" />
+          <div className="hero-canvas__ring anim-orbit" aria-hidden="true" />
           <div
             className="hero-canvas__ring hero-canvas__ring--inner"
             aria-hidden="true"
@@ -121,10 +148,20 @@ export default function Hero() {
             </div>
 
             <div className="hero-canvas__card-grid">
-              {SHOWCASE_ITEMS.map((item) => {
+              {SHOWCASE_ITEMS.map((item, idx) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="hero-canvas__mini-card">
+                  <motion.div
+                    key={item.title}
+                    className="hero-canvas__mini-card"
+                    initial={{ opacity: 0, x: 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: 0.28 + idx * 0.08,
+                      ease: EASE_OUT,
+                    }}
+                  >
                     <div className="hero-canvas__mini-left">
                       <div className="hero-canvas__mini-icon" aria-hidden="true">
                         <Icon size={18} />
@@ -135,7 +172,7 @@ export default function Hero() {
                       </div>
                     </div>
                     <span className="hero-canvas__pill">{item.badge}</span>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>

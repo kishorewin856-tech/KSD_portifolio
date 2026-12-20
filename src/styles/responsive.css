@@ -88,4 +88,14 @@
   .hero-canvas__floating {
     display: none;
   }
+
+  .hero-canvas__ring {
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero-canvas__ring--inner {
+    width: 205px;
+    height: 205px;
+  }
 }

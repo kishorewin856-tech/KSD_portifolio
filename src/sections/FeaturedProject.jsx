@@ -47,12 +47,16 @@ export default function FeaturedProject() {
 
               <div className="featured-preview__frame">
                 {!imgFailed && imgSrc ? (
-                  <img
+                  <motion.img
                     src={imgSrc}
                     alt={`${featured.title} featured website preview`}
                     className="featured-preview__img"
                     loading="lazy"
                     onError={handleImageError}
+                    initial={{ opacity: 0, scale: 1.04 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                   />
                 ) : (
                   <div className="project-card__visual-placeholder">
@@ -111,7 +115,11 @@ export default function FeaturedProject() {
                   size="lg"
                 >
                   <span>Visit Website</span>
-                  <ArrowUpRight size={18} aria-hidden="true" />
+                  <ArrowUpRight
+                    size={18}
+                    className="btn__icon-external"
+                    aria-hidden="true"
+                  />
                 </Button>
 
                 <Button href="#contact" variant="secondary" size="lg">

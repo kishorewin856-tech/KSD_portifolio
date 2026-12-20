@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Code2, Compass, Palette, Rocket } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 
@@ -93,22 +93,30 @@ export default function Process() {
         </div>
 
         <div className="process-detail" aria-live="polite">
-          <div>
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 'var(--text-xs)',
-                color: 'var(--color-orange-warm)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-              }}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentStep.number}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
-              Stage {currentStep.number} · {currentStep.title}
-            </span>
-            <p className="process-detail__text" style={{ marginTop: '4px' }}>
-              {currentStep.detail}
-            </p>
-          </div>
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 'var(--text-xs)',
+                  color: 'var(--color-orange-warm)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                }}
+              >
+                Stage {currentStep.number} · {currentStep.title}
+              </span>
+              <p className="process-detail__text" style={{ marginTop: '4px' }}>
+                {currentStep.detail}
+              </p>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

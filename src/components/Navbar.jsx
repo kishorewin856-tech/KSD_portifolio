@@ -67,7 +67,11 @@ export default function Navbar() {
           <div className="navbar__cta">
             <Button href="#contact" variant="primary" size="sm">
               <span>Get Started</span>
-              <ArrowRight size={14} aria-hidden="true" />
+              <ArrowRight
+                size={14}
+                className="btn__icon-arrow"
+                aria-hidden="true"
+              />
             </Button>
           </div>
 
@@ -89,26 +93,33 @@ export default function Navbar() {
           <motion.div
             id="mobile-navigation"
             className="mobile-menu"
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
             <nav className="mobile-menu__links" aria-label="Mobile Navigation">
-              {NAV_ITEMS.map((item) => {
+              {NAV_ITEMS.map((item, idx) => {
                 const isActive = activeSection === item.id;
                 return (
-                  <a
+                  <motion.a
                     key={item.id}
                     href={`#${item.id}`}
                     className={`mobile-menu__link ${
                       isActive ? 'mobile-menu__link--active' : ''
                     }`}
                     onClick={closeMenu}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.26,
+                      delay: idx * 0.04,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   >
                     <span>{item.label}</span>
                     <ArrowRight size={18} aria-hidden="true" />
-                  </a>
+                  </motion.a>
                 );
               })}
             </nav>
@@ -120,7 +131,11 @@ export default function Navbar() {
               onClick={closeMenu}
             >
               <span>Get Started</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              <ArrowRight
+                size={16}
+                className="btn__icon-arrow"
+                aria-hidden="true"
+              />
             </Button>
           </motion.div>
         )}

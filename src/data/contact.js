@@ -43,7 +43,7 @@ export const contactConfig = {
   locationNote: 'Remote-first Creative Digital Studio',
   formEndpoint: 'https://api.web3forms.com/submit',
   web3formsAccessKey: (
-    import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ||
+    import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY ||
     '66a6ece4-610a-4415-932c-da2c9763398e'
   ).trim(),
 };

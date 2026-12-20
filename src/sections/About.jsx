@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Compass, Palette, Sparkles } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 
@@ -40,7 +40,14 @@ export default function About() {
       <div className="container">
         <SectionHeading
           eyebrow="About KSD"
-          title="More Than Websites. We Create Experiences."
+          title={
+            <>
+              More Than Websites. We Create{' '}
+              <span className="highlight section-heading__accent">
+                Experiences.
+              </span>
+            </>
+          }
         />
 
         <div className="about-grid">
@@ -83,10 +90,19 @@ export default function About() {
                 })}
               </div>
 
-              <div role="tabpanel">
-                <h3 className="about-philosophy__title">{activeTab.title}</h3>
-                <p className="about-philosophy__body">{activeTab.body}</p>
-              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab.id}
+                  role="tabpanel"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <h3 className="about-philosophy__title">{activeTab.title}</h3>
+                  <p className="about-philosophy__body">{activeTab.body}</p>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </motion.div>
 

@@ -11,9 +11,11 @@ import FeaturedProject from './sections/FeaturedProject';
 import Process from './sections/Process';
 import WhyChooseUs from './sections/WhyChooseUs';
 import Contact from './sections/Contact';
+import { useLenisScroll } from './hooks/useLenisScroll';
 
 export default function App() {
   const [selectedWebsiteType, setSelectedWebsiteType] = useState('');
+  const { scrollToTop } = useLenisScroll();
 
   return (
     <MotionConfig reducedMotion="user">
@@ -35,7 +37,7 @@ export default function App() {
       </main>
 
       <Footer />
-      <ScrollToTop />
+      <ScrollToTop onScrollTop={scrollToTop} />
     </MotionConfig>
   );
 }
