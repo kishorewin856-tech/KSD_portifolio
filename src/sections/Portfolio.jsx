@@ -25,7 +25,7 @@ export default function Portfolio() {
               </span>
             </>
           }
-          subtitle="Explore our published studio work across celebrations, events, and business web design."
+          subtitle="Explore our published studio work across celebrations, events, business web design, and wedding models."
         />
 
         <div className="portfolio-controls">
