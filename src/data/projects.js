@@ -1,25 +1,9 @@
-/**
- * Portfolio Projects Data
- *
- * HOW TO ADD A NEW COMPLETED PROJECT:
- * 1. Add your project thumbnail image inside:
- *    public/images/projects/<project-slug>/thumbnail.jpg
- * 2. Append a new object to `completedProjects` below with:
- *    - id: unique string slug
- *    - title: Project display name
- *    - category: Specific project category label
- *    - filterCategory: One of 'Celebrations' | 'Events' | 'Business'
- *    - description: Short summary of the project
- *    - url: Full external URL (e.g. 'https://example.com')
- *    - thumbnail: '/images/projects/<project-slug>/thumbnail.jpg'
- *    - fallbackThumbnail: Optional local fallback path
- */
-
 export const portfolioCategories = [
   'All Projects',
   'Celebrations',
   'Events',
   'Business',
+  'Wedding Models',
 ];
 
 export const completedProjects = [
@@ -33,5 +17,25 @@ export const completedProjects = [
     url: 'https://gingle-mingle.vercel.app',
     thumbnail: '/images/projects/gingle-mingle/thumbnail.jpg',
     fallbackThumbnail: '/images/projects/gingle-mingle/thumbnail.svg',
+  },
+  {
+    id: 'viswa-weds-jeevi',
+    title: 'Vishwanathan & Jeevitha',
+    category: 'Traditional Wedding Invitation',
+    filterCategory: 'Wedding Models',
+    description:
+      'A traditional wedding reception invitation website featuring a cinematic intro, live countdown timer, event details, and Google Maps venue directions.',
+    url: 'https://viswawedsjeevi.vercel.app/',
+    thumbnail: '/images/projects/viswa-weds-jeevi/thumbnail.png',
+  },
+  {
+    id: 'john-weds-angel',
+    title: 'John & Angel',
+    category: 'Christian Wedding Invitation',
+    filterCategory: 'Wedding Models',
+    description:
+      'An elegant Christian wedding invitation website featuring blessing, couple, ceremony, reception, and gallery sections with background music controls.',
+    url: 'https://christianwedding-five.vercel.app',
+    thumbnail: '/images/projects/john-weds-angel/thumbnail.png',
   },
 ];

@@ -1,41 +1,26 @@
-export const portfolioCategories = [
-  'All Projects',
-  'Celebrations',
-  'Events',
-  'Business',
-  'Wedding Models',
-];
-
-export const completedProjects = [
-  {
-    id: 'gingle-mingle',
-    title: 'Gingle Mingle',
-    category: 'Christmas Celebration Website',
-    filterCategory: 'Celebrations',
-    description:
-      'An interactive Christmas celebration invitation website featuring a festive experience and digital event information.',
-    url: 'https://gingle-mingle.vercel.app',
-    thumbnail: '/images/projects/gingle-mingle/thumbnail.jpg',
-    fallbackThumbnail: '/images/projects/gingle-mingle/thumbnail.svg',
+{
+  "name": "ksd-digital-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official website for KSD Digital Studio — creative websites and interactive digital experiences for celebrations, events, and businesses.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  {
-    id: 'viswa-weds-jeevi',
-    title: 'Vishwanathan & Jeevitha',
-    category: 'Traditional Wedding Invitation',
-    filterCategory: 'Wedding Models',
-    description:
-      'A traditional wedding reception invitation website featuring a cinematic intro, live countdown timer, event details, and Google Maps venue directions.',
-    url: 'https://viswawedsjeevi.vercel.app/',
-    thumbnail: '/images/projects/viswa-weds-jeevi/thumbnail.png',
+  "dependencies": {
+    "framer-motion": "^11.15.0",
+    "lenis": "^1.3.32",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
-  {
-    id: 'john-weds-angel',
-    title: 'John & Angel',
-    category: 'Christian Wedding Invitation',
-    filterCategory: 'Wedding Models',
-    description:
-      'An elegant Christian wedding invitation website featuring blessing, couple, ceremony, reception, and gallery sections with background music controls.',
-    url: 'https://christianwedding-five.vercel.app',
-    thumbnail: '/images/projects/john-weds-angel/thumbnail.png',
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.5"
   },
-];
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4.71.1"
+  }
+}
